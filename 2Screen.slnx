@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TwoScreen.App/TwoScreen.App.csproj" />
+    <Project Path="src/TwoScreen.Core/TwoScreen.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TwoScreen.Test/TwoScreen.Test.csproj" />
+  </Folder>
+</Solution>
