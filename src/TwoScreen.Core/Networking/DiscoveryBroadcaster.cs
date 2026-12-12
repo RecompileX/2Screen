@@ -11,7 +11,7 @@ public class DiscoveryBroadcaster
         {
             using UdpClient udpClient = new UdpClient();
             udpClient.EnableBroadcast = true;
-            IPEndPoint endpoint = new IPEndPoint(IPAddress.Broadcast, 52020);
+            IPEndPoint endpoint = new IPEndPoint(IPAddress.Broadcast, DiscoveryPort);
             return udpClient.Send(transmitBytes, transmitBytes.Length, endpoint);
         }
         catch (Exception e)

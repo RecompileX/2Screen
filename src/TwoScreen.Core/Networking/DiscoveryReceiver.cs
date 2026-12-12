@@ -10,7 +10,7 @@ public class DiscoveryReceiver
     {
         try
         {
-            using UdpClient udpClient = new UdpClient(52020);
+            using UdpClient udpClient = new UdpClient(DiscoveryPort);
             IPEndPoint remoteIpEndPoint = new IPEndPoint(IPAddress.Any, 0);
 
             byte[] receiveBytes = udpClient.Receive(ref remoteIpEndPoint);

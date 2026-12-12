@@ -1,7 +1,8 @@
 namespace TwoScreen.Test;
 
-using System.Text;
+using static TwoScreen.Core.Constants;
 using TwoScreen.Core.Networking;
+using TwoScreen.Core.Protocol;
 using static System.Console;
 
 class Program
@@ -39,16 +40,19 @@ class Program
                 DiscoveryReceiver.Receive();
                 break;
             case 2:
-                string message = """
+                DiscoveryMessage message = new DiscoveryMessage
                 {
-                    "protocol": "2Screen",
-                    "version": 1,
-                    "type": "discover",
-                    "request_id": "test123"
-                }
-                """;
-                byte[] transmitBytes = Encoding.UTF8.GetBytes(message);
+                    Protocol = ProtocolName,
+                    Version = ProtocolVersion,
+                    Type = "discover",
+                    RequestId = Guid.NewGuid().ToString()
+                };
 
+                byte[] transmitBytes = DiscoveryProtocol.Serialize(message);
+
+                bytesSent = DiscoveryBroadcaster.Broadcast(transmitBytes);
+
+                WriteLine($"Bytes sent: {bytesSent}");
                 bytesSent = DiscoveryBroadcaster.Broadcast(transmitBytes);
                 break;
         }
