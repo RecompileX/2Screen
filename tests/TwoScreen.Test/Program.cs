@@ -51,12 +51,8 @@ class Program
                 byte[] transmitBytes = DiscoveryProtocol.Serialize(message);
 
                 bytesSent = DiscoveryBroadcaster.Broadcast(transmitBytes);
-
-                WriteLine($"Bytes sent: {bytesSent}");
-                bytesSent = DiscoveryBroadcaster.Broadcast(transmitBytes);
                 break;
         }
-
         if (bytesSent is not null)
         {
             WriteLine("Bytes Sent: {0}", bytesSent.ToString());

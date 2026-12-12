@@ -2,7 +2,7 @@ namespace TwoScreen.Core.Networking;
 
 using System.Net;
 using System.Net.Sockets;
-using System.Text;
+using TwoScreen.Core.Protocol;
 
 public class DiscoveryReceiver
 {
@@ -15,9 +15,14 @@ public class DiscoveryReceiver
 
             byte[] receiveBytes = udpClient.Receive(ref remoteIpEndPoint);
 
-            string returnData = Encoding.UTF8.GetString(receiveBytes);
+            DiscoveryMessage? returnData = DiscoveryProtocol.Parse(receiveBytes);
 
-            Console.WriteLine("Message: " + returnData);
+            if (returnData is null) return;
+
+            Console.WriteLine("Protocol: " + returnData.Protocol);
+            Console.WriteLine("Version: " + returnData.Version);
+            Console.WriteLine("Type: " + returnData.Type);
+            Console.WriteLine("Request ID: " + returnData.RequestId);
             Console.WriteLine("Sender: " + remoteIpEndPoint.Address.ToString() + ":" + remoteIpEndPoint.Port.ToString());
         }
         catch (Exception e)
