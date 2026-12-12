@@ -1,4 +1,4 @@
-﻿namespace TwoScreen.Core;
+namespace TwoScreen.Core.Networking;
 
 using System.Net;
 using System.Net.Sockets;
