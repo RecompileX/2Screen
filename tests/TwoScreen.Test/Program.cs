@@ -4,13 +4,14 @@ using static TwoScreen.Core.Constants;
 using TwoScreen.Core.Networking;
 using TwoScreen.Core.Protocol;
 using static System.Console;
+using System.Net;
 
 class Program
 {
     static void Main()
     {
         int option = 0;
-        int? bytesSent = null;
+        IPEndPoint? remoteIpEndPoint = null;
         while (true)
         {
             option = 0;
@@ -47,15 +48,12 @@ class Program
                     Type = "discover",
                     RequestId = Guid.NewGuid().ToString()
                 };
-
-                byte[] transmitBytes = DiscoveryProtocol.Serialize(message);
-
-                bytesSent = DiscoveryBroadcaster.Broadcast(transmitBytes);
+                remoteIpEndPoint = DiscoveryBroadcaster.Broadcast(message);
                 break;
         }
-        if (bytesSent is not null)
+        if (remoteIpEndPoint is not null)
         {
-            WriteLine("Bytes Sent: {0}", bytesSent.ToString());
+            WriteLine("Connection successful.");
         }
     }
 }

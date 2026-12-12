@@ -1,4 +1,5 @@
 global using static TwoScreen.Core.Constants;
+global using static TwoScreen.Core.Diagnostics;
 
 namespace TwoScreen.Core;
 
@@ -9,4 +10,13 @@ public static class Constants
     public const int DiscoveryPort = 52020;
     public const int ConnectionPort = 52021;
     public const string ProtocolName = "2Screen";
+    public const bool DebugEnabled = true;
+}
+
+public static class Diagnostics
+{
+    public static void DebugPrint(string message)
+    {
+        if (DebugEnabled) Console.Error.WriteLine(message);
+    }
 }

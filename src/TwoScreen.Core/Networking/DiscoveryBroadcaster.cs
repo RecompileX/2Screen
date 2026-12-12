@@ -1,23 +1,45 @@
 using System.Net;
 using System.Net.Sockets;
+using TwoScreen.Core.Protocol;
 
 namespace TwoScreen.Core.Networking;
 
 public class DiscoveryBroadcaster
 {
-    public static int Broadcast(byte[] transmitBytes)
+    public static IPEndPoint? Broadcast(DiscoveryMessage message)
     {
         try
         {
             using UdpClient udpClient = new UdpClient();
             udpClient.EnableBroadcast = true;
-            IPEndPoint endpoint = new IPEndPoint(IPAddress.Broadcast, DiscoveryPort);
-            return udpClient.Send(transmitBytes, transmitBytes.Length, endpoint);
+            udpClient.Client.ReceiveTimeout = 3000;
+
+            IPEndPoint remoteIpEndPoint = new IPEndPoint(IPAddress.Broadcast, DiscoveryPort);
+
+            byte[] transmitBytes = DiscoveryProtocol.Serialize(message);
+            int bytesBroadcast = udpClient.Send(transmitBytes, transmitBytes.Length, remoteIpEndPoint);
+
+            byte[] receiveBytes = udpClient.Receive(ref remoteIpEndPoint);
+            DiscoveryMessage? returnData = DiscoveryProtocol.Parse(receiveBytes);
+
+            if (returnData is null) return null;
+
+            if (returnData.Type is not "response") return null;
+
+            if (message.RequestId != returnData.RequestId) return null;
+
+            DebugPrint("Protocol: " + returnData.Protocol);
+            DebugPrint("Version: " + returnData.Version);
+            DebugPrint("Type: " + returnData.Type);
+            DebugPrint("Request ID: " + returnData.RequestId);
+            DebugPrint("Sender: " + remoteIpEndPoint.Address.ToString() + ":" + remoteIpEndPoint.Port.ToString());
+
+            return remoteIpEndPoint;
         }
         catch (Exception e)
         {
             Console.Error.WriteLine(e.ToString());
-            return -1;
+            return null;
         }
     }
 }
