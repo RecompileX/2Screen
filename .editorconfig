@@ -10,3 +10,55 @@ trim_trailing_whitespace = true
 
 [*.{bat,cmd}]
 end_of_line = crlf
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+
+# Namespace conventions
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_style_prefer_top_level_statements = false:warning
+
+# Explicit types
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = false:warning
+csharp_style_var_elsewhere = false:warning
+csharp_style_implicit_object_creation_when_type_is_apparent = false
+
+# Allow explicit variable initialization
+dotnet_diagnostic.IDE0059.severity = none
+
+# Braces
+csharp_prefer_braces = true:warning
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Indentation
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# Accessibility
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+
+# Imports
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Spacing
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+csharp_space_around_binary_operators = before_and_after
+csharp_space_after_keywords_in_control_flow_statements = true
+
+# Single-line blocks
+csharp_preserve_single_line_statements = false
+csharp_preserve_single_line_blocks = true
+
+# Formatting enforcement
+dotnet_diagnostic.IDE0055.severity = warning

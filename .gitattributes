@@ -1,4 +1,27 @@
 * text=auto eol=lf
 
+# C# and .NET
+*.cs text eol=lf
+*.csproj text eol=lf
+*.slnx text eol=lf
+*.props text eol=lf
+*.targets text eol=lf
+
+# C++ and Windows drivers
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.vcxproj text eol=lf
+
+# Windows batch scripts
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.zip binary
