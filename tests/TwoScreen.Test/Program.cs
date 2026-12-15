@@ -6,9 +6,9 @@ using TwoScreen.Core.Protocol;
 using static System.Console;
 using System.Net;
 
-class Program
+public partial class Program
 {
-    static void Main()
+    private static void Main()
     {
         int option = 0;
         IPEndPoint? remoteIpEndPoint = null;

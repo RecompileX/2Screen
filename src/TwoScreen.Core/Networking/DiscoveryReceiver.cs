@@ -6,21 +6,21 @@ using TwoScreen.Core.Protocol;
 
 public class DiscoveryReceiver
 {
-    public static void Receive()
+    public static IPEndPoint? Receive()
     {
         try
         {
             using UdpClient udpClient = new UdpClient(DiscoveryPort);
             IPEndPoint remoteIpEndPoint = new IPEndPoint(IPAddress.Any, 0);
-            udpClient.Client.ReceiveTimeout = 30000;
+            udpClient.Client.ReceiveTimeout = -1;
 
             byte[] receiveBytes = udpClient.Receive(ref remoteIpEndPoint);
 
             DiscoveryMessage? returnData = DiscoveryProtocol.Parse(receiveBytes);
 
-            if (returnData is null) return;
+            if (returnData is null) return null;
 
-            if (returnData.Type is not "discover") return;
+            if (returnData.Type is not "discover") return null;
 
             DebugPrint("Protocol: " + returnData.Protocol);
             DebugPrint("Version: " + returnData.Version);
@@ -38,10 +38,12 @@ public class DiscoveryReceiver
 
             byte[] responseBytes = DiscoveryProtocol.Serialize(message);
             udpClient.Send(responseBytes, responseBytes.Length, remoteIpEndPoint);
+
+            return remoteIpEndPoint;
         }
-        catch (Exception e)
+        catch (SocketException e) when (e.SocketErrorCode == SocketError.TimedOut)
         {
-            Console.Error.WriteLine(e.ToString());
+            return null;
         }
     }
 }

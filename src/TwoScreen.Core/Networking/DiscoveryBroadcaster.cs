@@ -36,9 +36,8 @@ public class DiscoveryBroadcaster
 
             return remoteIpEndPoint;
         }
-        catch (Exception e)
+        catch (SocketException e) when (e.SocketErrorCode == SocketError.TimedOut)
         {
-            Console.Error.WriteLine(e.ToString());
             return null;
         }
     }

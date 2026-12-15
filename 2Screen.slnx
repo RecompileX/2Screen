@@ -1,4 +1,9 @@
 <Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
   <Folder Name="/src/">
     <Project Path="src/TwoScreen.App/TwoScreen.App.csproj" />
     <Project Path="src/TwoScreen.Core/TwoScreen.Core.csproj" />
@@ -6,4 +11,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/TwoScreen.Test/TwoScreen.Test.csproj" />
   </Folder>
+  <Project Path="src/TwoScreen.Driver/TwoScreen.Driver.vcxproj" Id="bb5b2f42-a68c-4038-8125-caebc44fd493">
+    <Deploy />
+  </Project>
 </Solution>
