@@ -6,7 +6,7 @@ using TwoScreen.Core.Protocol;
 
 public class DiscoveryReceiver
 {
-    public static IPEndPoint? Receive()
+    public static async Task<IPEndPoint?> Receive(CancellationToken cancellationToken)
     {
         try
         {

@@ -5,6 +5,7 @@ namespace TwoScreen.Core;
 
 public static class Constants
 {
+    public const int BroadcastInterval = 30000;
     public const int ProtocolVersion = 1;
     public const int MaxPacketSize = 512;
     public const int DiscoveryPort = 52020;

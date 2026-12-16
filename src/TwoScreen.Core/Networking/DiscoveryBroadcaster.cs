@@ -6,7 +6,7 @@ namespace TwoScreen.Core.Networking;
 
 public class DiscoveryBroadcaster
 {
-    public static IPEndPoint? Broadcast(DiscoveryMessage message)
+    public static async Task<IPEndPoint?> Broadcast(DiscoveryMessage message, CancellationToken cancellationToken)
     {
         try
         {

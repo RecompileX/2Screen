@@ -15,4 +15,10 @@ public class DiscoveryMessage
 
     [JsonPropertyName("version")]
     public required int Version { get; init; }
+
+    [JsonPropertyName("device_id")]
+    public required Guid DeviceId { get; init; }
+
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
 }

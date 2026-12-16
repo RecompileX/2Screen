@@ -20,35 +20,51 @@ public partial class MainForm : Form
         AppNotificationManager.Default.NotificationInvoked += OnNotificationInvoked;
         AppNotificationManager.Default.Register();
     }
+
     protected override async void OnShown(EventArgs e)
     {
         base.OnShown(e);
 
-        IPEndPoint? remoteIpEndPoint = null;
-
-        DiscoveryMessage message = new DiscoveryMessage
+        try
         {
-            Protocol = ProtocolName,
-            Version = ProtocolVersion,
-            Type = "discover",
-            RequestId = Guid.NewGuid().ToString()
-        };
-        remoteIpEndPoint = DiscoveryBroadcaster.Broadcast(message);
-
-        if (remoteIpEndPoint is null)
-        {
-            await ReceiveLoop(cancellationTokenSource.Token);
-
+            await DiscoveryLoop(cancellationTokenSource.Token);
         }
-        DeviceHandler(remoteIpEndPoint);
+        catch (OperationCanceledException) when (cancellationTokenSource.IsCancellationRequested)
+        {
+            // end handeling
+        }
     }
-    private async Task ReceiveLoop(CancellationToken cancellationToken)
+    private async Task DiscoveryLoop(CancellationToken cancellationToken)
     {
-        while (!cancellationToken.IsCancellationRequested)
+        async Task BroadcastLoop()
         {
-            IPEndPoint? remoteIpEndPoint = DiscoveryReceiver.Receive();
-            DeviceHandler(remoteIpEndPoint);
+            using PeriodicTimer timer = new(TimeSpan.FromSeconds(30));
+            do
+            {
+                DiscoveryMessage message = new()
+                {
+                    Protocol = ProtocolName,
+                    Version = ProtocolVersion,
+                    Type = "discover",
+                    RequestId = Guid.NewGuid().ToString()
+                };
+
+                DeviceHandler(await DiscoveryBroadcaster.Broadcast(message, cancellationToken));
+
+            } while (await timer.WaitForNextTickAsync(cancellationToken));
         }
+
+        async Task ReceiveLoop()
+        {
+            // Continuously listen for incoming discovery requests.
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                DeviceHandler(await DiscoveryReceiver.Receive(cancellationToken));
+            }
+        }
+
+        // Start listening before broadcasting.
+        await Task.WhenAll(ReceiveLoop(), BroadcastLoop());
     }
     private void DeviceNotification(string hostName, Guid deviceId)
     {
