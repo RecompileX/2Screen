@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Net;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
+using TwoScreen.Core.Configuration;
 using TwoScreen.Core.Devices;
 using TwoScreen.Core.Networking;
 using TwoScreen.Core.Protocol;
@@ -14,11 +15,13 @@ public partial class MainForm : Form
 {
     private readonly CancellationTokenSource cancellationTokenSource = new();
     private readonly BindingList<DiscoveredDevice> devices = new BindingList<DiscoveredDevice>();
+    private static readonly DeviceIdentity deviceIdentity = DeviceIdentity.LoadOrCreate();
     public MainForm()
     {
         InitializeComponent();
         AppNotificationManager.Default.NotificationInvoked += OnNotificationInvoked;
         AppNotificationManager.Default.Register();
+
     }
 
     protected override async void OnShown(EventArgs e)
@@ -112,9 +115,12 @@ public partial class MainForm : Form
             "open" => DeviceAction.None,
             _ => DeviceAction.None
         };
-        if (deviceAction == DeviceAction.Transmit); // begin transmiting. futrre implemtnation
-        if (deviceAction == DeviceAction.Receive); // begin receivinig. futrre implemtnation
-        if (deviceAction == DeviceAction.None) ShowWindow();
+        if (deviceAction == DeviceAction.Transmit)
+            ; // begin transmiting. futrre implemtnation
+        if (deviceAction == DeviceAction.Receive)
+            ; // begin receivinig. futrre implemtnation
+        if (deviceAction == DeviceAction.None)
+            ShowWindow();
     }
     private void ShowWindow()
     {
@@ -124,5 +130,10 @@ public partial class MainForm : Form
         }
         Show();
         BringToFront();
+    }
+
+    private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+    {
+
     }
 }

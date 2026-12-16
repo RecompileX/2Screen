@@ -32,9 +32,6 @@ partial class MainForm
         tableLayoutPanel1 = new TableLayoutPanel();
         dataGridView1 = new DataGridView();
         discoveredDeviceBindingSource = new BindingSource(components);
-        nameDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        addressDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        actionDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
         tableLayoutPanel1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
         ((System.ComponentModel.ISupportInitialize)discoveredDeviceBindingSource).BeginInit();
@@ -49,56 +46,38 @@ partial class MainForm
         tableLayoutPanel1.Dock = DockStyle.Fill;
         tableLayoutPanel1.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
         tableLayoutPanel1.Location = new Point(0, 0);
+        tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
         tableLayoutPanel1.Name = "tableLayoutPanel1";
-        tableLayoutPanel1.Padding = new Padding(16);
+        tableLayoutPanel1.Padding = new Padding(18, 21, 18, 21);
         tableLayoutPanel1.RowCount = 4;
         tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
         tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-        tableLayoutPanel1.Size = new Size(800, 450);
+        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+        tableLayoutPanel1.Size = new Size(914, 600);
         tableLayoutPanel1.TabIndex = 0;
+        tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
         // 
         // dataGridView1
         // 
         dataGridView1.AutoGenerateColumns = false;
         dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView1.Columns.AddRange(new DataGridViewColumn[] { nameDataGridViewTextBoxColumn, addressDataGridViewTextBoxColumn, actionDataGridViewTextBoxColumn });
         dataGridView1.DataSource = discoveredDeviceBindingSource;
-        dataGridView1.Location = new Point(19, 19);
+        dataGridView1.Location = new Point(21, 25);
+        dataGridView1.Margin = new Padding(3, 4, 3, 4);
         dataGridView1.Name = "dataGridView1";
-        dataGridView1.Size = new Size(8, 8);
+        dataGridView1.RowHeadersWidth = 51;
+        dataGridView1.Size = new Size(9, 11);
         dataGridView1.TabIndex = 0;
-        // 
-        // discoveredDeviceBindingSource
-        // 
-        discoveredDeviceBindingSource.DataSource = typeof(Core.Devices.DiscoveredDevice);
-        // 
-        // nameDataGridViewTextBoxColumn
-        // 
-        nameDataGridViewTextBoxColumn.DataPropertyName = "name";
-        nameDataGridViewTextBoxColumn.HeaderText = "name";
-        nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
-        // 
-        // addressDataGridViewTextBoxColumn
-        // 
-        addressDataGridViewTextBoxColumn.DataPropertyName = "Address";
-        addressDataGridViewTextBoxColumn.HeaderText = "Address";
-        addressDataGridViewTextBoxColumn.Name = "addressDataGridViewTextBoxColumn";
-        // 
-        // actionDataGridViewTextBoxColumn
-        // 
-        actionDataGridViewTextBoxColumn.DataPropertyName = "Action";
-        actionDataGridViewTextBoxColumn.HeaderText = "Action";
-        actionDataGridViewTextBoxColumn.Name = "actionDataGridViewTextBoxColumn";
         // 
         // MainForm
         // 
-        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(13, 13, 13);
-        ClientSize = new Size(800, 450);
+        ClientSize = new Size(914, 600);
         Controls.Add(tableLayoutPanel1);
+        Margin = new Padding(3, 4, 3, 4);
         Name = "MainForm";
         Text = "2Screen";
         tableLayoutPanel1.ResumeLayout(false);
