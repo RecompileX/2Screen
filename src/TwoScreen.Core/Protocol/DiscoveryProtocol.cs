@@ -15,7 +15,7 @@ public static class DiscoveryProtocol
         }
         catch (JsonException e)
         {
-            Console.Error.WriteLine(e.ToString());
+            DebugPrint(e.ToString());
             return null;
         }
 
@@ -23,11 +23,15 @@ public static class DiscoveryProtocol
 
         if (parsedMessage.Protocol is not ProtocolName) return null;
 
-        if (string.IsNullOrWhiteSpace(parsedMessage.RequestId)) return null;
+        if (parsedMessage.RequestId == Guid.Empty) return null;
 
         if (parsedMessage.Version is not ProtocolVersion) return null;
 
         if (parsedMessage.Type is not ("discover" or "response")) return null;
+
+        if (parsedMessage.DeviceId == Guid.Empty) return null;
+
+        if(string.IsNullOrWhiteSpace(parsedMessage.Name)) return null;
 
         return parsedMessage;
     }

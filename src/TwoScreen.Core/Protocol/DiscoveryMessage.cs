@@ -11,7 +11,7 @@ public class DiscoveryMessage
     public required string Type { get; init; }
 
     [JsonPropertyName("request_id")]
-    public required string RequestId { get; init; }
+    public required Guid RequestId { get; init; }
 
     [JsonPropertyName("version")]
     public required int Version { get; init; }

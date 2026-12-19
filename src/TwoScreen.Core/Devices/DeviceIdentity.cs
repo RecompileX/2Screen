@@ -32,4 +32,6 @@ public class DeviceIdentity
 }
 
 [JsonSerializable(typeof(DeviceIdentity))]
-internal partial class ConfigJsonContext : JsonSerializerContext;
+internal partial class ConfigJsonContext : JsonSerializerContext
+{
+}
